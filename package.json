@@ -1,0 +1,20 @@
+{
+  "name": "buybuddy",
+  "version": "1.0.0",
+  "description": "MEN STACK CRUDE APP",
+  "license": "ISC",
+  "author": "Mukesh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.2.1"
+  }
+}

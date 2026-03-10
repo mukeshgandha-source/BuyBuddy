@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+  <style>
+    body { font-family: Arial; padding:40px; background:#f4f4f4; }
+    form { background:white; padding:30px; width:400px; margin:auto; border-radius:10px; }
+    input { width:100%; padding:8px; margin:8px 0; }
+    button { padding:8px 15px; background:green; color:white; border:none; }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Add New Product</h2>
+
+<form action="/admin/products" method="POST">
+
+  <label>Name</label>
+  <input type="text" name="name" required>
+
+  <label>Price</label>
+  <input type="number" name="price" required>
+
+  <label>Description</label>
+  <input type="text" name="description">
+
+  <label>Image Path (example: /images/img1.jpg)</label>
+  <input type="text" name="image" placeholder="/images/img1.jpg" required>
+
+  <label>Stock</label>
+  <input type="number" name="stock">
+
+  <button type="submit">Add Product</button>
+
+</form>
+
+<br>
+<a href="/admin/products">Back</a>
+
+</body>
+</html>

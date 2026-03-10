@@ -1,0 +1,229 @@
+<!-- views/cart.ejs -->
+
+
+<div class="cart-container">
+  <h1 class="cart-title">Your Shopping Bag 🛍️</h1>
+
+  <% if (cart && cart.length > 0) { %>
+    <div class="cart-wrapper">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.forEach(item => { %>
+            <tr>
+              <td>
+                <div class="product-img-box">
+                  <img src="/images/<%= item.image %>" alt="<%= item.name %>">
+                </div>
+              </td>
+              <td class="product-name"><%= item.name %></td>
+              <td>₹<%= item.price.toLocaleString('en-IN') %></td>
+              <td>
+                <form action="/cart/update/<%= item.id %>" method="POST" class="qty-control">
+                  <button name="action" value="decrease" class="qty-btn" type="submit">-</button>
+                  <span class="qty-val"><%= item.quantity %></span>
+                  <button name="action" value="increase" class="qty-btn" type="submit">+</button>
+                </form>
+              </td>
+              <td class="subtotal-val">₹<%= (item.price * item.quantity).toLocaleString('en-IN') %></td>
+              <td>
+                <form action="/cart/remove/<%= item.id %>" method="POST">
+                  <button class="remove-btn" type="submit">
+                    <!-- Fixed SVG Tag below -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <div class="total-box">
+          <span>Grand Total:</span>
+          <span class="total-amount">₹<%= total.toLocaleString('en-IN') %></span>
+        </div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="empty-cart">
+      <h2>Your cart is lonely! 😢</h2>
+      <a href="/products" class="shop-now-btn">Start Shopping</a>
+    </div>
+  <% } %>
+</div>
+
+<style>
+  /* Base Styles */
+  :root {
+    --primary: #6366f1;
+    --dark: #1e1b4b;
+    --bg: #f8fafc;
+  }
+
+  body {
+    background-color: var(--bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+  }
+
+  .cart-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+
+  .cart-title {
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin-bottom: 30px;
+    font-weight: 800;
+  }
+
+  .cart-wrapper {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  .modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+
+  .modern-table th {
+    text-align: left;
+    padding: 15px;
+    color: #64748b;
+    border-bottom: 2px solid #f1f5f9;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  .modern-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .product-img-box img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+
+  .product-name {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f1f5f9;
+    width: fit-content;
+    padding: 5px;
+    border-radius: 10px;
+  }
+
+  .qty-btn {
+    border: none;
+    background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: 0.2s;
+  }
+
+  .qty-btn:hover { background: var(--primary); color: white; }
+
+  .subtotal-val {
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .remove-btn {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .remove-btn:hover { background: #ef4444; color: white; }
+
+  .cart-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    border-top: 2px solid #f1f5f9;
+    padding-top: 25px;
+  }
+
+  .total-box {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .total-amount { color: var(--primary); }
+
+  .checkout-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+    transition: 0.3s;
+  }
+
+  .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4); }
+
+  .empty-cart { text-align: center; padding: 100px 0; }
+  
+  .shop-now-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+</style>
